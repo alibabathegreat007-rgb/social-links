@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoSky - Global Market Performers</title>
+    <meta name="description" content="Discover top performing global cryptocurrencies with our premium cinematic dashboard.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Canvas -->
+    <canvas id="bgCanvas"></canvas>
+
+    <!-- UI Container -->
+    <div class="app-container">
+        
+        <header class="glass-header">
+            <div class="logo">
+                <i class="ph-fill ph-planet"></i>
+                <h1>CryptoSky</h1>
+            </div>
+            
+            <div class="tab-selector">
+                <button class="tab-btn active" id="tabGlobal">
+                    <i class="ph-bold ph-globe-hemisphere-east"></i> Global Performers
+                </button>
+                <button class="tab-btn" id="tabRegional">
+                    <i class="ph-bold ph-chats"></i> Regional Communities
+                </button>
+            </div>
+
+            <div class="status-indicator">
+                <span class="pulse-dot"></span>
+                <span id="systemStatus">Initializing Engine...</span>
+            </div>
+        </header>
+
+        <main class="content-area">
+            
+            <!-- Global Performers Section -->
+            <div id="globalSection" class="view-section">
+                <div id="loader" class="loader-container">
+                    <div class="spinner"></div>
+                    <p id="loaderText">Scanning global markets for top performers...</p>
+                    <div class="progress-bar-container">
+                        <div id="loaderProgress" class="progress-bar"></div>
+                    </div>
+                </div>
+
+                <!-- Swiper Slider Container -->
+                <div class="swiper mySwiper" id="cryptoSlider" style="display: none;">
+                    <div class="swiper-wrapper" id="swiperWrapper">
+                        <!-- Slides injected here -->
+                    </div>
+                    
+                    <div class="swiper-pagination"></div>
+                    <div class="slider-nav">
+                        <div class="swiper-button-prev glass-nav"></div>
+                        <div class="swiper-button-next glass-nav"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Regional Communities Section -->
+            <div id="regionalSection" class="view-section hidden">
+                <div class="regional-container">
+                    <div class="regional-title-bar">
+                        <h2>Regional Crypto Communities</h2>
+                        <p>Access localized discussion groups, trading communities, and official project hubs</p>
+                        <div class="regional-controls">
+                            <button id="btnSyncInternet" class="control-btn">
+                                <i class="ph ph-arrows-clockwise"></i> Sync Online
+                            </button>
+                            <button id="btnOpenAddModal" class="control-btn primary-btn">
+                                <i class="ph ph-plus"></i> Add Custom Group
+                            </button>
+                        </div>
+                    </div>
+                    <div class="regional-grid" id="regionalGrid">
+                        <!-- Regional community cards dynamically injected here -->
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Social Modal -->
+        <div id="socialModal" class="modal-overlay">
+            <div class="glass-modal">
+                <button id="closeModal" class="close-btn"><i class="ph ph-x"></i></button>
+                
+                <div class="modal-header">
+                    <img id="modalCoinImage" src="" alt="Coin">
+                    <h2 id="modalCoinName">Coin Name</h2>
+                </div>
+                
+                <div class="modal-body">
+                    <p class="modal-subtitle">Connect with the community</p>
+                    <div class="social-links-container">
+                        <a href="#" id="tgLink" target="_blank" class="social-btn tg-btn">
+                            <i class="ph-fill ph-telegram-logo"></i>
+                            <span>Join Telegram</span>
+                        </a>
+                        <a href="#" id="discordLink" target="_blank" class="social-btn discord-btn">
+                            <i class="ph-fill ph-discord-logo"></i>
+                            <span>Join Discord</span>
+                        </a>
+                    </div>
+                    <div id="noDiscordMsg" class="no-discord-msg" style="display: none;">
+                        <i class="ph ph-info"></i> Discord community not available for this project.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Custom Group Modal -->
+        <div id="addCustomModal" class="modal-overlay">
+            <div class="glass-modal">
+                <button id="closeAddModal" class="close-btn"><i class="ph ph-x"></i></button>
+                
+                <div class="modal-header">
+                    <i class="ph ph-plus-circle" style="font-size: 3rem; color: var(--accent-primary); margin-bottom: 0.5rem; display: block; text-align: center;"></i>
+                    <h2>Add Custom Group</h2>
+                </div>
+                
+                <div class="modal-body">
+                    <form id="addCustomForm" class="custom-form">
+                        <div class="form-group">
+                            <label for="groupRegion">Region</label>
+                            <select id="groupRegion" required>
+                                <option value="europe">European Union</option>
+                                <option value="brazil">Brazil</option>
+                                <option value="korea">South Korea</option>
+                                <option value="iran">Iran</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="groupName">Group Name</label>
+                            <input type="text" id="groupName" placeholder="e.g. Solana Spanish Chat" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="groupUrl">Telegram Link</label>
+                            <input type="url" id="groupUrl" placeholder="e.g. https://t.me/..." required>
+                        </div>
+                        <div class="form-group">
+                            <label for="groupDesc">Description</label>
+                            <input type="text" id="groupDesc" placeholder="e.g. Community group for Solana users" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="groupBadge">Badge / Symbol</label>
+                            <input type="text" id="groupBadge" placeholder="e.g. SOLANA, BINANCE" required>
+                        </div>
+                        <button type="submit" class="submit-form-btn">
+                            <i class="ph ph-check"></i> Add Group
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
